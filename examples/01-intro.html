@@ -1,0 +1,46 @@
+<div class="container py-3">
+  <form class="needs-validation" novalidate>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" required aria-describedby="email-error">
+      <div class="invalid-feedback" id="email-error">Write an email like name@example.com</div>
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" class="form-control" id="password" name="password" minlength="8" required
+             aria-describedby="password-error">
+      <div class="invalid-feedback" id="password-error">At least 8 characters</div>
+    </div>
+    <div class="mb-3">
+      <label for="repeat" class="form-label">Repeat the password</label>
+      <input type="password" class="form-control" id="repeat" required aria-describedby="repeat-error">
+      <div class="invalid-feedback" id="repeat-error">The passwords are different</div>
+    </div>
+    <button type="submit" class="btn btn-success">Create an account</button>
+    <p class="text-success mt-3 mb-0" id="result" role="status"></p>
+  </form>
+</div>
+
+<script>
+  const form = document.querySelector('form');
+  const { password, repeat } = form.elements;
+
+  function compare() {
+    repeat.setCustomValidity(repeat.value === password.value ? '' : 'different');
+  }
+  password.addEventListener('input', compare);
+  repeat.addEventListener('input', compare);
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    compare();
+    form.classList.add('was-validated');          // now Bootstrap shows the colours
+    document.querySelector('#result').textContent = '';
+
+    if (!form.checkValidity()) {
+      form.querySelector(':invalid').focus();     // go to the first mistake
+      return;
+    }
+    document.querySelector('#result').textContent = 'Everything is right 🌿';
+  });
+</script>

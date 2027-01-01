@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Form Validation: Clear Mistakes, Happy People | Demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="canonical" href="https://blog.zimin.dev/bootstrap-form-validation-javascript-server/">
+  <style>
+    /* demo page: background, font and form controls */
+    :root { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font: 1rem/1.5 system-ui, sans-serif; color: #e6edf3; background: #0d1117; }
+    a { color: #79c0ff; }
+    code { padding: 2px 6px; background: #21262d; border-radius: 5px; }
+    button { padding: 11px 20px; font: inherit; color: #fff; background: #1f6feb; border: 0; border-radius: 10px; cursor: pointer; }
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea { padding: 10px 12px; font: inherit; border: 2px solid #484f58; border-radius: 10px; }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<label for="code">Change the code: the result below changes at once</label>
+<textarea id="code" rows="14" spellcheck="false" autocapitalize="off">&lt;div class="container py-3"&gt;
+  &lt;form class="needs-validation" novalidate&gt;
+    &lt;div class="mb-3"&gt;
+      &lt;label for="email" class="form-label"&gt;Email&lt;/label&gt;
+      &lt;input type="email" class="form-control" id="email" name="email" required aria-describedby="email-error"&gt;
+      &lt;div class="invalid-feedback" id="email-error"&gt;Write an email like name@example.com&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="mb-3"&gt;
+      &lt;label for="password" class="form-label"&gt;Password&lt;/label&gt;
+      &lt;input type="password" class="form-control" id="password" name="password" minlength="8" required
+             aria-describedby="password-error"&gt;
+      &lt;div class="invalid-feedback" id="password-error"&gt;At least 8 characters&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="mb-3"&gt;
+      &lt;label for="repeat" class="form-label"&gt;Repeat the password&lt;/label&gt;
+      &lt;input type="password" class="form-control" id="repeat" required aria-describedby="repeat-error"&gt;
+      &lt;div class="invalid-feedback" id="repeat-error"&gt;The passwords are different&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button type="submit" class="btn btn-success"&gt;Create an account&lt;/button&gt;
+    &lt;p class="text-success mt-3 mb-0" id="result" role="status"&gt;&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const form = document.querySelector('form');
+  const { password, repeat } = form.elements;
+
+  function compare() {
+    repeat.setCustomValidity(repeat.value === password.value ? '' : 'different');
+  }
+  password.addEventListener('input', compare);
+  repeat.addEventListener('input', compare);
+
+  form.addEventListener('submit', (event) =&gt; {
+    event.preventDefault();
+    compare();
+    form.classList.add('was-validated');          // now Bootstrap shows the colours
+    document.querySelector('#result').textContent = '';
+
+    if (!form.checkValidity()) {
+      form.querySelector(':invalid').focus();     // go to the first mistake
+      return;
+    }
+    document.querySelector('#result').textContent = 'Everything is right 🌿';
+  });
+&lt;/script&gt;</textarea>
+<div class="tools">
+  <button type="button" data-width="375" aria-pressed="false">📱 Phone</button>
+  <button type="button" data-width="768" aria-pressed="false">Tablet</button>
+  <button type="button" data-width="1200" aria-pressed="false">🖥 Desktop</button>
+  <button type="button" data-width="0" aria-pressed="true">Fit</button>
+  <span id="status" role="status"></span>
+</div>
+<div id="frame"><iframe id="output" title="Result" sandbox="allow-scripts allow-forms"></iframe></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+label { display: block; margin-bottom: 8px; color: #8b949e; }
+#code { display: block; width: 100%; margin-bottom: 14px; font: 14px/1.55 ui-monospace, monospace; tab-size: 2; white-space: pre; overflow-x: auto; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.tools button { padding: 8px 14px; background: #21262d; border: 1px solid #484f58; }
+.tools button[aria-pressed="true"], #run { background: #1f6feb; border-color: #1f6feb; }
+#status { color: #8b949e; }
+#frame { height: 420px; overflow: hidden; background: #30363d; border-radius: 8px; }
+#output { display: block; margin: 0 auto; background: #fff; border: 0; transform-origin: 0 0; }
